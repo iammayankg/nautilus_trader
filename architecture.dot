@@ -1,0 +1,100 @@
+digraph NautilusTraderArchitecture {
+    bgcolor="transparent";
+    node [shape=box, style="rounded,filled", fillcolor="#f0f0f0", fontname="Arial"];
+    edge [fontname="Arial"];
+
+    subgraph cluster_rust_core {
+        label="Rust Core";
+        style="filled,rounded";
+        color="lightgrey";
+
+        "nautilus-common" [label="common"];
+        "nautilus-core" [label="core"];
+        "nautilus-model" [label="model"];
+        "nautilus-persistence" [label="persistence"];
+        "nautilus-data" [label="data"];
+        "nautilus-execution" [label="execution"];
+        "nautilus-portfolio" [label="portfolio"];
+        "nautilus-risk" [label="risk"];
+        "nautilus-trading" [label="trading"];
+        "nautilus-backtest" [label="backtest"];
+        "nautilus-live" [label="live"];
+        "nautilus-indicators" [label="indicators"];
+        "nautilus-analysis" [label="analysis"];
+        "nautilus-infrastructure" [label="infrastructure"];
+        "nautilus-network" [label="network"];
+        "nautilus-cryptography" [label="cryptography"];
+        "nautilus-serialization" [label="serialization"];
+        "nautilus-system" [label="system"];
+        "nautilus-testkit" [label="testkit"];
+        "nautilus-cli" [label="cli"];
+    }
+
+    subgraph cluster_adapters {
+        label="Adapters";
+        style="filled,rounded";
+        color="lightblue";
+
+        "nautilus-bitmex" [label="BitMEX"];
+        "nautilus-blockchain" [label="Blockchain"];
+        "nautilus-bybit" [label="Bybit"];
+        "nautilus-coinbase_intx" [label="Coinbase INTL"];
+        "nautilus-databento" [label="Databento"];
+        "nautilus-hyperliquid" [label="Hyperliquid"];
+        "nautilus-okx" [label="OKX"];
+        "nautilus-tardis" [label="Tardis"];
+    }
+
+    subgraph cluster_python_interface {
+        label="Python Interface";
+        style="filled,rounded";
+        color="lightgreen";
+
+        "nautilus-pyo3" [label="nautilus-pyo3\n(Rust Crate)"];
+        "nautilus_trader_lib" [label="nautilus_trader._libnautilus\n(Python Module)"];
+        "nautilus_trader" [label="nautilus_trader\n(Python Package)"];
+    }
+
+    // Core dependencies
+    "nautilus-core" -> "nautilus-common";
+    "nautilus-model" -> "nautilus-common";
+    "nautilus-persistence" -> "nautilus-model";
+    "nautilus-data" -> "nautilus-persistence";
+    "nautilus-execution" -> "nautilus-model";
+    "nautilus-portfolio" -> "nautilus-execution";
+    "nautilus-risk" -> "nautilus-portfolio";
+    "nautilus-trading" -> "nautilus-risk";
+    "nautilus-backtest" -> "nautilus-trading";
+    "nautilus-live" -> "nautilus-trading";
+    "nautilus-indicators" -> "nautilus-model";
+    "nautilus-analysis" -> "nautilus-data";
+    "nautilus-infrastructure" -> "nautilus-core";
+    "nautilus-network" -> "nautilus-common";
+    "nautilus-cryptography" -> "nautilus-common";
+    "nautilus-serialization" -> "nautilus-model";
+    "nautilus-system" -> "nautilus-core";
+    "nautilus-testkit" -> "nautilus-trading";
+    "nautilus-cli" -> "nautilus-core";
+
+    // Adapter dependencies
+    "nautilus-bitmex" -> "nautilus-live";
+    "nautilus-blockchain" -> "nautilus-live";
+    "nautilus-bybit" -> "nautilus-live";
+    "nautilus-coinbase_intx" -> "nautilus-live";
+    "nautilus-databento" -> "nautilus-live";
+    "nautilus-hyperliquid" -> "nautilus-live";
+    "nautilus-okx" -> "nautilus-live";
+    "nautilus-tardis" -> "nautilus-live";
+
+    // Python interface dependencies
+    "nautilus-pyo3" -> "nautilus-core";
+    "nautilus-pyo3" -> "nautilus-model";
+    "nautilus-pyo3" -> "nautilus-trading";
+    "nautilus-pyo3" -> "nautilus-backtest";
+    "nautilus-pyo3" -> "nautilus-live";
+    "nautilus-pyo3" -> "nautilus-indicators";
+    "nautilus-pyo3" -> "nautilus-testkit";
+
+    "nautilus_trader_lib" -> "nautilus-pyo3" [label="built by Maturin"];
+    "nautilus_trader" -> "nautilus_trader_lib" [label="imports"];
+}
