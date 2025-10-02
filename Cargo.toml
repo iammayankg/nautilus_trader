@@ -9,6 +9,7 @@ members = [
     "crates/adapters/databento",
     "crates/adapters/hyperliquid",
     "crates/adapters/okx",
+    "crates/adapters/rest_ohlc",
     "crates/adapters/tardis",
     "crates/analysis",
     "crates/backtest",
